@@ -29,4 +29,4 @@ Schedule → **Phone reminders** → **Get calendar file** makes an `.ics` file 
 
 ## Body stages
 
-The "What my body is doing" panel shows only stages rated as established in the research, each with PubMed sources. This is general education, not medical advice.
+The "What my body is doing" panel explains each stage of a fast in plain language. Each stage is checked against at least two peer-reviewed human studies or reviews. The app doesn't show the references, but they're kept, with quotes from each paper, in `docs/research-notes.json`.

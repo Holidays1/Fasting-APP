@@ -1,0 +1,205 @@
+{
+  "disclaimer": "Hour ranges are approximate group averages from small human studies, mostly in healthy young adults. Your own timing can shift by many hours depending on the size and makeup of your last meal (especially carbohydrate), physical activity, body composition, sex, age, medications and health conditions. This is general education, not medical advice. Talk to a clinician before extended fasting, particularly if you have diabetes, take glucose-lowering drugs, are pregnant or breastfeeding, are underweight, or have a history of eating disorders.",
+  "verificationNote": "Every citation was checked against its NCBI PubMed record (E-utilities esummary) and its Europe PMC record. Each 'support' field quotes or paraphrases the abstract, or the PMC full text where one is named. DOI links were checked and resolve (HTTP 302 to the publisher). pubmed.ncbi.nlm.nih.gov and pmc.ncbi.nlm.nih.gov showed a CAPTCHA to the automated fetcher, so those links were confirmed through the NCBI API, not by loading the page.",
+  "stages": [
+    {
+      "id": "fed-absorptive",
+      "name": "Fed (absorptive) state",
+      "hourRange": [
+        0,
+        4
+      ],
+      "summary": "Your body is running on the meal you just ate. Insulin rises, the liver stops releasing glucose and starts storing some of the incoming glucose as glycogen.",
+      "details": [
+        "Liver glucose output is fully switched off within about 30 minutes of a mixed meal.",
+        "Liver glycogen keeps rising for several hours after a meal (peak ~5 h in Taylor 1996).",
+        "Only about a fifth of the meal's carbohydrate ends up as liver glycogen.",
+        "These shifts track the glucagon-to-insulin ratio."
+      ],
+      "confidence": "established",
+      "sources": [
+        {
+          "citation": "Taylor R, Magnusson I, Rothman DL, Cline GW, Caumo A, Cobelli C, Shulman GI. (1996). Direct assessment of liver glycogen storage by 13C nuclear magnetic resonance spectroscopy and regulation of glucose homeostasis after a mixed meal in normal subjects. J Clin Invest 97:126-132.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC507070/",
+          "doi": "https://doi.org/10.1172/JCI118379",
+          "support": "Abstract: \"Hepatic glucose output was completely suppressed within 30 min of the meal.\" Liver glycogen \"rose from 207 +/- 22 to 316 +/- 19 mmol/liter ... and peaked at 318 +/- 31 min\". Net synthesis was ~19% of meal carbohydrate. \"This pattern of change mirrored precisely the plasma glucagon/insulin ratio.\""
+        },
+        {
+          "citation": "Petersen MC, Vatner DF, Shulman GI. (2017). Regulation of hepatic glucose metabolism in health and disease. Nat Rev Endocrinol 13:572-587.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777172/",
+          "doi": "https://doi.org/10.1038/nrendo.2017.80",
+          "support": "Full text: \"The liver contributes to the disposal of enteral glucose loads by increasing the rate of glycogen synthesis and suppressing hepatic glucose output; these result in a net switch from hepatic glucose output to hepatic glucose uptake\". Checked via NCBI efetch, PMC5777172, 2026-11-29."
+        }
+      ]
+    },
+    {
+      "id": "post-absorptive",
+      "name": "Post-absorptive (early fasting)",
+      "hourRange": [
+        4,
+        16
+      ],
+      "summary": "The meal has been absorbed and insulin is falling. The liver starts releasing glucose again, partly by breaking down its glycogen and partly by making new glucose (gluconeogenesis).",
+      "details": [
+        "Liver glucose output returns toward its fasting baseline about 4 to 6 hours after a meal.",
+        "Liver glycogen starts to fall once it has peaked.",
+        "After an overnight fast, glycogen breakdown and gluconeogenesis each supply roughly half of the glucose the liver releases.",
+        "Glucagon and cAMP-PKA signalling switch on glycogen breakdown and switch off glycogen synthesis."
+      ],
+      "confidence": "established",
+      "sources": [
+        {
+          "citation": "Petersen MC, Vatner DF, Shulman GI. (2017). Regulation of hepatic glucose metabolism in health and disease. Nat Rev Endocrinol 13:572-587.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777172/",
+          "doi": "https://doi.org/10.1038/nrendo.2017.80",
+          "support": "Full text: \"Gluconeogenesis contributes approximately half of the total HGP in humans following an overnight fast\". It also says \"both glycogenolysis and gluconeogenesis contribute to HGP in humans that have fasted for less than 24 h\", and \"Under fasted conditions, glycogenolysis is activated and glycogen synthesis is suppressed.\""
+        },
+        {
+          "citation": "Taylor R, Magnusson I, Rothman DL, Cline GW, Caumo A, Cobelli C, Shulman GI. (1996). Direct assessment of liver glycogen storage by 13C nuclear magnetic resonance spectroscopy and regulation of glucose homeostasis after a mixed meal in normal subjects. J Clin Invest 97:126-132.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC507070/",
+          "doi": "https://doi.org/10.1172/JCI118379",
+          "support": "Abstract: glycogen peaked at ~318 min, \"falling rapidly thereafter\". Hepatic glucose output \"increased steadily from 60 to 255 min ... then rapidly returned towards basal levels\"."
+        }
+      ]
+    },
+    {
+      "id": "glycogen-depletion-gluconeogenesis",
+      "name": "Glycogen running low, gluconeogenesis takes over",
+      "hourRange": [
+        16,
+        48
+      ],
+      "summary": "Liver glycogen keeps falling, and newly made glucose (from glycerol, lactate and amino acids) supplies more and more of your blood sugar. By the second day almost all of it comes from gluconeogenesis.",
+      "details": [
+        "13C-MRS measurements of the liver showed gluconeogenesis supplying ~64% of glucose output over the first 22 h of a fast.",
+        "Its share rose to ~82% over the next 14 h and ~96% over the 18 h after that.",
+        "Blood glucose drifts down modestly (about 25% between 12 and 72 h).",
+        "Glycogen stores and the rate they are used vary with the last meal and with activity, so the crossover point differs from person to person."
+      ],
+      "confidence": "established",
+      "sources": [
+        {
+          "citation": "Rothman DL, Magnusson I, Katz LD, Shulman RG, Shulman GI. (1991). Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR. Science 254:573-576.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1948033/",
+          "doi": "https://doi.org/10.1126/science.1948033",
+          "support": "Abstract: \"Gluconeogenesis accounted for 64 +/- 5% ... of total glucose production during the first 22 hours of fasting. In the subsequent 14-hour and 18-hour periods of the fast, gluconeogenesis accounted for 82 +/- 5% and 96 +/- 1% of total glucose production\". Glycogen was measured serially during a 68-hour fast."
+        },
+        {
+          "citation": "Klein S, Sakurai Y, Romijn JA, Carroll RM. (1993). Progressive alterations in lipid and glucose metabolism during short-term fasting in young adult men. Am J Physiol 265(5 Pt 1):E801-E806.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8238506/",
+          "doi": "https://doi.org/10.1152/ajpendo.1993.265.5.E801",
+          "support": "Abstract: \"Glucose Ra and plasma concentration decreased by approximately 25% between 12 h ... and 72 h ... of fasting\"."
+        }
+      ]
+    },
+    {
+      "id": "lipolysis-fat-oxidation",
+      "name": "Fat burning ramps up",
+      "hourRange": [
+        12,
+        48
+      ],
+      "summary": "With insulin low, fat tissue releases much more fatty acid and glycerol into the blood, and the body shifts toward burning fat for fuel.",
+      "details": [
+        "Glycerol and fatty-acid release roughly doubled between 12 h and 72 h of fasting.",
+        "About 60% of that increase happened between 12 and 24 h, and the biggest jump came between 18 and 24 h.",
+        "Insulin fell by about half between 12 and 72 h, with 70% of the drop in the first 24 h.",
+        "The respiratory exchange ratio (a marker of which fuel you are burning) fell from 0.80 at 12 h to 0.76 at 36 h and 0.72 at 72 h, which means more fat and less carbohydrate."
+      ],
+      "confidence": "established",
+      "sources": [
+        {
+          "citation": "Klein S, Sakurai Y, Romijn JA, Carroll RM. (1993). Progressive alterations in lipid and glucose metabolism during short-term fasting in young adult men. Am J Physiol 265(5 Pt 1):E801-E806.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8238506/",
+          "doi": "https://doi.org/10.1152/ajpendo.1993.265.5.E801",
+          "support": "Abstract: \"Of the total increase in lipid kinetics, 60% occurred between 12 and 24 h of fasting; the greatest interval change occurred between 18 and 24 h\". The authors conclude \"the mobilization of adipose tissue triglycerides increases markedly between 18 and 24 h of fasting\"."
+        },
+        {
+          "citation": "Webber J, Macdonald IA. (1994). The cardiovascular, metabolic and hormonal changes accompanying acute starvation in men and women. Br J Nutr 71:437-447.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8172872/",
+          "doi": "https://doi.org/10.1079/bjn19940150",
+          "support": "Abstract (29 healthy adults, 12/36/72 h): \"The respiratory exchange ratio fell progressively from 0.80 to 0.76 to 0.72\". It also reports \"plasma glycerol and beta-hydroxybutyrate rose\"."
+        }
+      ]
+    },
+    {
+      "id": "ketosis-onset",
+      "name": "Ketone production rises (nutritional ketosis)",
+      "hourRange": [
+        16,
+        72
+      ],
+      "summary": "The liver turns part of the incoming fat into ketone bodies, mainly beta-hydroxybutyrate (BHB), which the brain, heart and muscle can burn. Blood ketones creep up after an overnight fast and typically reach about 1-2 mM by around day 2.",
+      "details": [
+        "Fed levels are low (around 0.1-0.25 mM total ketones).",
+        "BHB rises to a few hundred micromolar after 12-16 h without food.",
+        "Levels reach about 1 mM around 24 h and 1-2 mM by about 2 days.",
+        "Acetoacetate rose more than tenfold between day 1 and day 5 of a fast.",
+        "Ketones keep rising with longer fasts (6-8 mM in prolonged starvation). This is far below the levels, as high as ~20 mM, seen in diabetic ketoacidosis."
+      ],
+      "confidence": "established",
+      "sources": [
+        {
+          "citation": "Newman JC, Verdin E. (2014). Ketone bodies as signaling metabolites. Trends Endocrinol Metab 25:42-52.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4176946/",
+          "doi": "https://doi.org/10.1016/j.tem.2013.09.002",
+          "support": "Full text: \"In humans, basal serum levels of βOHB are in the low micromolar range, but begin to rise to a few hundred micromolar after 12–16 hours of fasting, reaching 1–2 mM after 2 days of fasting, and 6–8 mM with prolonged starvation.\""
+        },
+        {
+          "citation": "Puchalska P, Crawford PA. (2017). Multi-dimensional roles of ketone bodies in fuel metabolism, signaling, and therapeutics. Cell Metab 25:262-284.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313038/",
+          "doi": "https://doi.org/10.1016/j.cmet.2016.12.022",
+          "support": "Full text: \"Circulating total ketone body concentrations in healthy adult humans normally exhibit circadian oscillations between approximately 100–250 µM, rise to ~1 mM after prolonged exercise or 24h of fasting, and can accumulate to as high as 20 mM in pathological states like diabetic ketoacidosis\". This review cites Cahill 2006, among others."
+        },
+        {
+          "citation": "Ho KY, Veldhuis JD, Johnson ML, Furlanetto R, Evans WS, Alberti KG, Thorner MO. (1988). Fasting enhances growth hormone secretion and amplifies the complex rhythms of growth hormone secretion in man. J Clin Invest 81:968-975.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC329619/",
+          "doi": "https://doi.org/10.1172/JCI113450",
+          "support": "Abstract: \"The 5-d fast resulted in a significant increase in discrete GH pulse frequency ... 24 h integrated GH concentration (2.82 vs. 8.75 micrograms.min/ml)\". From day 1 to day 5 it also reports \"a marked rise in free fatty acid (0.43 vs. 1.55 mmol/liter) and acetoacetate (35 vs. 507 nmol/liter)\"."
+        }
+      ]
+    },
+    {
+      "id": "extended-fasting",
+      "name": "Extended fasting: GH surge and protein-sparing shift",
+      "hourRange": [
+        48,
+        null
+      ],
+      "summary": "By day 2-3 fat and ketones carry most of the energy load. Growth hormone secretion is several times higher than on a fed day, and the body begins adapting to limit how much muscle protein it breaks down for glucose.",
+      "details": [
+        "On day 2 of a fast, 24-h growth hormone production was about 5 times the fed level, with twice as many secretory bursts and larger ones.",
+        "By day 5 of a fast, free fatty acids had roughly tripled and acetoacetate had risen more than tenfold compared with day 1.",
+        "Rising fat and ketone use is thought to protect muscle protein. The full protein-sparing adaptation (the brain running mostly on ketones) took weeks of starvation in the classic studies, not 72 h.",
+        "Adrenaline and noradrenaline rose by 72 h. Resting metabolic rate rose slightly at 36 h and was back near baseline at 72 h."
+      ],
+      "confidence": "established",
+      "sources": [
+        {
+          "citation": "Hartman ML, Veldhuis JD, Johnson ML, Lee MM, Alberti KG, Samojlik E, Thorner MO. (1992). Augmented growth hormone (GH) secretory burst frequency and amplitude mediate enhanced GH secretion during a two-day fast in normal men. J Clin Endocrinol Metab 74:757-765.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1548337/",
+          "doi": "https://doi.org/10.1210/jcem.74.4.1548337",
+          "support": "Abstract: \"Two days of fasting induced a 5-fold increase in the 24-h endogenous GH production rate\". This came from \"2-fold increases in the number of GH secretory bursts per 24 h ... and the mass of GH secreted per burst\"."
+        },
+        {
+          "citation": "Ho KY, Veldhuis JD, Johnson ML, Furlanetto R, Evans WS, Alberti KG, Thorner MO. (1988). Fasting enhances growth hormone secretion and amplifies the complex rhythms of growth hormone secretion in man. J Clin Invest 81:968-975.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC329619/",
+          "doi": "https://doi.org/10.1172/JCI113450",
+          "support": "Abstract: \"The 5-d fast resulted in a significant increase in discrete GH pulse frequency ... 24 h integrated GH concentration (2.82 vs. 8.75 micrograms.min/ml)\". From day 1 to day 5 it also reports \"a marked rise in free fatty acid (0.43 vs. 1.55 mmol/liter) and acetoacetate (35 vs. 507 nmol/liter)\"."
+        },
+        {
+          "citation": "Soeters MR, Soeters PB, Schooneman MG, Houten SM, Romijn JA. (2012). Adaptive reciprocity of lipid and glucose metabolism in human short-term starvation. Am J Physiol Endocrinol Metab 303:E1397-E1407.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23074240/",
+          "doi": "https://doi.org/10.1152/ajpendo.00397.2012",
+          "support": "Abstract: \"Lipolysis, lipid oxidation, ketone body synthesis, tailored endogenous glucose production and uptake, and decreased glucose oxidation serve to protect against excessive erosion of protein mass, which is the predominant supplier of carbon chains for synthesis of newly formed glucose.\" For the weeks-long time course, see Cahill GF Jr (1976) Starvation in man, Clin Endocrinol Metab 5:397-415 (https://pubmed.ncbi.nlm.nih.gov/182420/). Its abstract says: \"Ketoacid levels in blood become elevated over the first week, and the brain preferentially uses these instead of glucose. The net effect is to spare protein even further.\""
+        },
+        {
+          "citation": "Webber J, Macdonald IA. (1994). The cardiovascular, metabolic and hormonal changes accompanying acute starvation in men and women. Br J Nutr 71:437-447.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8172872/",
+          "doi": "https://doi.org/10.1079/bjn19940150",
+          "support": "Abstract (29 healthy adults, 12/36/72 h): \"Plasma adrenaline and noradrenaline were unchanged at 36 h, but were significantly increased after 72 h.\" \"Resting metabolic rate (kJ/min) was significantly increased after 36 h of starvation (12 h 4.60 (SE 0.14), 36 h 4.88 (SE 0.13), P < 0.001), but was not significantly different from\" the 12 h value at 72 h."
+        }
+      ]
+    }
+  ]
+}

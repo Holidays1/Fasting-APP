@@ -273,6 +273,11 @@ input[type=time]{min-width:8.5em}
 .srcs a .ico,.xlink .ico{width:14px;height:14px}
 .disc{font-size:13px;line-height:18px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:var(--s-3);margin-top:var(--s-3);max-width:80ch}
 .next{font-size:14px;color:var(--ink-2)}
+.hook{font-size:17px;line-height:24px;font-weight:600;color:var(--ink);max-width:62ch;margin:0}
+.fuel{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:var(--accent-soft);color:var(--accent-ink)}
+.fuel::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.fact{font-size:14px;line-height:20px;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:var(--r-sm);padding:10px 12px;max-width:62ch;margin:0}
+.fact strong{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:2px}
 .unest{margin-top:var(--s-4);border:1px dashed var(--prog);border-radius:var(--r-md);padding:var(--s-3);display:grid;gap:6px}
 .unest>h3{font-size:15px;color:var(--bn-warn-ink)}
 
@@ -567,201 +572,85 @@ details.remday[open] summary{border-bottom:1px solid var(--line)}
 "use strict";
 /* ===== Research content (verbatim from research.json; the only source of body-stage content) ===== */
 const RESEARCH = {
-  "disclaimer": "Hour ranges are approximate group averages from small human studies, mostly in healthy young adults. Your own timing can shift by many hours depending on the size and makeup of your last meal (especially carbohydrate), physical activity, body composition, sex, age, medications and health conditions. This is general education, not medical advice. Talk to a clinician before extended fasting, particularly if you have diabetes, take glucose-lowering drugs, are pregnant or breastfeeding, are underweight, or have a history of eating disorders.",
-  "verificationNote": "Every citation was checked against its NCBI PubMed record (E-utilities esummary) and its Europe PMC record. Each 'support' field quotes or paraphrases the abstract, or the PMC full text where one is named. DOI links were checked and resolve (HTTP 302 to the publisher). pubmed.ncbi.nlm.nih.gov and pmc.ncbi.nlm.nih.gov showed a CAPTCHA to the automated fetcher, so those links were confirmed through the NCBI API, not by loading the page.",
   "stages": [
     {
-      "id": "fed-absorptive",
-      "name": "Fed (absorptive) state",
-      "hourRange": [
-        0,
-        4
-      ],
-      "summary": "Your body is running on the meal you just ate. Insulin rises, the liver stops releasing glucose and starts storing some of the incoming glucose as glycogen.",
+      "id": "fed-absorptive", "hourRange": [0, 4],
+      "name": "Digesting your meal",
+      "fuel": "Your last meal",
+      "hook": "Your body is busy putting your last meal away.",
+      "summary": "Food is coming in, so insulin rises. Your liver stops making its own sugar and starts packing some of the incoming sugar away as glycogen, a quick-access energy store.",
       "details": [
-        "Liver glucose output is fully switched off within about 30 minutes of a mixed meal.",
-        "Liver glycogen keeps rising for several hours after a meal (peak ~5 h in Taylor 1996).",
-        "Only about a fifth of the meal's carbohydrate ends up as liver glycogen.",
-        "These shifts track the glucagon-to-insulin ratio."
+        "Within about 30 minutes of eating, your liver switches off its own sugar output.",
+        "Its glycogen store keeps filling for around 5 hours after the meal.",
+        "Two hormones run the show: insulin says store it, glucagon says release it."
       ],
-      "confidence": "established",
-      "sources": [
-        {
-          "citation": "Taylor R, Magnusson I, Rothman DL, Cline GW, Caumo A, Cobelli C, Shulman GI. (1996). Direct assessment of liver glycogen storage by 13C nuclear magnetic resonance spectroscopy and regulation of glucose homeostasis after a mixed meal in normal subjects. J Clin Invest 97:126-132.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC507070/",
-          "doi": "https://doi.org/10.1172/JCI118379",
-          "support": "Abstract: \"Hepatic glucose output was completely suppressed within 30 min of the meal.\" Liver glycogen \"rose from 207 +/- 22 to 316 +/- 19 mmol/liter ... and peaked at 318 +/- 31 min\". Net synthesis was ~19% of meal carbohydrate. \"This pattern of change mirrored precisely the plasma glucagon/insulin ratio.\""
-        }
-      ]
+      "fact": "Only about a fifth of the carbs in a meal end up stored as liver glycogen."
     },
     {
-      "id": "post-absorptive",
-      "name": "Post-absorptive (early fasting)",
-      "hourRange": [
-        4,
-        16
-      ],
-      "summary": "The meal has been absorbed and insulin is falling. The liver starts releasing glucose again, partly by breaking down its glycogen and partly by making new glucose (gluconeogenesis).",
+      "id": "post-absorptive", "hourRange": [4, 16],
+      "name": "Switching to stored energy",
+      "fuel": "Stored sugar (glycogen)",
+      "hook": "Meal's done. Your liver starts dipping into its savings.",
+      "summary": "The meal has been absorbed and insulin drops. Your liver starts releasing sugar into your blood again, partly by breaking down glycogen and partly by making brand-new sugar from scratch.",
       "details": [
-        "Liver glucose output returns toward its fasting baseline about 4 to 6 hours after a meal.",
-        "Liver glycogen starts to fall once it has peaked.",
-        "After an overnight fast, glycogen breakdown and gluconeogenesis each supply roughly half of the glucose the liver releases.",
-        "Glucagon and cAMP-PKA signalling switch on glycogen breakdown and switch off glycogen synthesis."
+        "Liver sugar output is back to its fasting level about 4 to 6 hours after eating.",
+        "Glycogen peaks, then starts to fall.",
+        "Glucagon flips the switch from storing to releasing."
       ],
-      "confidence": "established",
-      "sources": [
-        {
-          "citation": "Petersen MC, Vatner DF, Shulman GI. (2017). Regulation of hepatic glucose metabolism in health and disease. Nat Rev Endocrinol 13:572-587.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777172/",
-          "doi": "https://doi.org/10.1038/nrendo.2017.80",
-          "support": "Full text: \"Gluconeogenesis contributes approximately half of the total HGP in humans following an overnight fast\". It also says \"both glycogenolysis and gluconeogenesis contribute to HGP in humans that have fasted for less than 24 h\", and \"Under fasted conditions, glycogenolysis is activated and glycogen synthesis is suppressed.\""
-        },
-        {
-          "citation": "Taylor R, Magnusson I, Rothman DL, Cline GW, Caumo A, Cobelli C, Shulman GI. (1996). Direct assessment of liver glycogen storage by 13C nuclear magnetic resonance spectroscopy and regulation of glucose homeostasis after a mixed meal in normal subjects. J Clin Invest 97:126-132.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC507070/",
-          "doi": "https://doi.org/10.1172/JCI118379",
-          "support": "Abstract: glycogen peaked at ~318 min, \"falling rapidly thereafter\". Hepatic glucose output \"increased steadily from 60 to 255 min ... then rapidly returned towards basal levels\"."
-        }
-      ]
+      "fact": "After an overnight fast, about half the sugar your liver sends out is freshly made, not pulled from storage."
     },
     {
-      "id": "glycogen-depletion-gluconeogenesis",
-      "name": "Glycogen running low, gluconeogenesis takes over",
-      "hourRange": [
-        16,
-        48
-      ],
-      "summary": "Liver glycogen keeps falling, and newly made glucose (from glycerol, lactate and amino acids) supplies more and more of your blood sugar. By the second day almost all of it comes from gluconeogenesis.",
-      "details": [
-        "13C-MRS measurements of the liver showed gluconeogenesis supplying ~64% of glucose output over the first 22 h of a fast.",
-        "Its share rose to ~82% over the next 14 h and ~96% over the 18 h after that.",
-        "Blood glucose drifts down modestly (about 25% between 12 and 72 h).",
-        "Glycogen stores and the rate they are used vary with the last meal and with activity, so the crossover point differs from person to person."
-      ],
-      "confidence": "established",
-      "sources": [
-        {
-          "citation": "Rothman DL, Magnusson I, Katz LD, Shulman RG, Shulman GI. (1991). Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR. Science 254:573-576.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/1948033/",
-          "doi": "https://doi.org/10.1126/science.1948033",
-          "support": "Abstract: \"Gluconeogenesis accounted for 64 +/- 5% ... of total glucose production during the first 22 hours of fasting. In the subsequent 14-hour and 18-hour periods of the fast, gluconeogenesis accounted for 82 +/- 5% and 96 +/- 1% of total glucose production\". Glycogen was measured serially during a 68-hour fast."
-        },
-        {
-          "citation": "Klein S, Sakurai Y, Romijn JA, Carroll RM. (1993). Progressive alterations in lipid and glucose metabolism during short-term fasting in young adult men. Am J Physiol 265(5 Pt 1):E801-E806.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8238506/",
-          "doi": "https://doi.org/10.1152/ajpendo.1993.265.5.E801",
-          "support": "Abstract: \"Glucose Ra and plasma concentration decreased by approximately 25% between 12 h ... and 72 h ... of fasting\"."
-        }
-      ]
-    },
-    {
-      "id": "lipolysis-fat-oxidation",
+      "id": "lipolysis-fat-oxidation", "hourRange": [12, 48],
       "name": "Fat burning ramps up",
-      "hourRange": [
-        12,
-        48
-      ],
-      "summary": "With insulin low, fat tissue releases much more fatty acid and glycerol into the blood, and the body shifts toward burning fat for fuel.",
+      "fuel": "Fat",
+      "hook": "Insulin is low, so your fat stores open up.",
+      "summary": "With insulin low, your fat cells release far more fatty acids and glycerol into your blood, and your body leans more and more on fat for fuel.",
       "details": [
-        "Glycerol and fatty-acid release roughly doubled between 12 h and 72 h of fasting.",
-        "About 60% of that increase happened between 12 and 24 h, and the biggest jump came between 18 and 24 h.",
-        "Insulin fell by about half between 12 and 72 h, with 70% of the drop in the first 24 h.",
-        "The respiratory exchange ratio (a marker of which fuel you are burning) fell from 0.80 at 12 h to 0.76 at 36 h and 0.72 at 72 h, which means more fat and less carbohydrate."
+        "Fat release roughly doubles between hour 12 and hour 72.",
+        "60% of that rise happens between hours 12 and 24, with the biggest jump between 18 and 24.",
+        "Insulin halves between hour 12 and hour 72, with most of the drop in the first day."
       ],
-      "confidence": "established",
-      "sources": [
-        {
-          "citation": "Klein S, Sakurai Y, Romijn JA, Carroll RM. (1993). Progressive alterations in lipid and glucose metabolism during short-term fasting in young adult men. Am J Physiol 265(5 Pt 1):E801-E806.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8238506/",
-          "doi": "https://doi.org/10.1152/ajpendo.1993.265.5.E801",
-          "support": "Abstract: \"Of the total increase in lipid kinetics, 60% occurred between 12 and 24 h of fasting; the greatest interval change occurred between 18 and 24 h\". The authors conclude \"the mobilization of adipose tissue triglycerides increases markedly between 18 and 24 h of fasting\"."
-        },
-        {
-          "citation": "Webber J, Macdonald IA. (1994). The cardiovascular, metabolic and hormonal changes accompanying acute starvation in men and women. Br J Nutr 71:437-447.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8172872/",
-          "doi": "https://doi.org/10.1079/bjn19940150",
-          "support": "Abstract (29 healthy adults, 12/36/72 h): \"The respiratory exchange ratio fell progressively from 0.80 to 0.76 to 0.72\". It also reports \"plasma glycerol and beta-hydroxybutyrate rose\"."
-        }
-      ]
+      "fact": "Your breath shows the switch. The ratio of carbon dioxide out to oxygen in falls from 0.80 to 0.72 by day 3, the signature of running mostly on fat."
     },
     {
-      "id": "ketosis-onset",
-      "name": "Ketone production rises (nutritional ketosis)",
-      "hourRange": [
-        16,
-        72
-      ],
-      "summary": "The liver turns part of the incoming fat into ketone bodies, mainly beta-hydroxybutyrate (BHB), which the brain, heart and muscle can burn. Blood ketones creep up after an overnight fast and typically reach about 1-2 mM by around day 2.",
+      "id": "glycogen-depletion-gluconeogenesis", "hourRange": [16, 48],
+      "name": "Making your own sugar",
+      "fuel": "Sugar your liver makes",
+      "hook": "The sugar savings run low, so your liver makes its own.",
+      "summary": "Liver glycogen keeps dropping, so more and more of your blood sugar is built from scratch out of glycerol (from fat), lactate and amino acids. By day two, nearly all of it is homemade.",
       "details": [
-        "Fed levels are low (around 0.1-0.25 mM total ketones).",
-        "BHB rises to a few hundred micromolar after 12-16 h without food.",
-        "Levels reach about 1 mM around 24 h and 1-2 mM by about 2 days.",
-        "Acetoacetate rose more than tenfold between day 1 and day 5 of a fast.",
-        "Ketones keep rising with longer fasts (6-8 mM in prolonged starvation). This is far below the levels, as high as ~20 mM, seen in diabetic ketoacidosis."
+        "Over the first 22 hours, about 64% of the sugar your liver releases is newly made.",
+        "That climbs to about 82% over the next 14 hours, then about 96%.",
+        "When you reach this point depends on your last meal and how active you've been."
       ],
-      "confidence": "established",
-      "sources": [
-        {
-          "citation": "Newman JC, Verdin E. (2014). Ketone bodies as signaling metabolites. Trends Endocrinol Metab 25:42-52.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4176946/",
-          "doi": "https://doi.org/10.1016/j.tem.2013.09.002",
-          "support": "Full text: \"In humans, basal serum levels of βOHB are in the low micromolar range, but begin to rise to a few hundred micromolar after 12–16 hours of fasting, reaching 1–2 mM after 2 days of fasting, and 6–8 mM with prolonged starvation.\""
-        },
-        {
-          "citation": "Puchalska P, Crawford PA. (2017). Multi-dimensional roles of ketone bodies in fuel metabolism, signaling, and therapeutics. Cell Metab 25:262-284.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313038/",
-          "doi": "https://doi.org/10.1016/j.cmet.2016.12.022",
-          "support": "Full text: \"Circulating total ketone body concentrations in healthy adult humans normally exhibit circadian oscillations between approximately 100–250 µM, rise to ~1 mM after prolonged exercise or 24h of fasting, and can accumulate to as high as 20 mM in pathological states like diabetic ketoacidosis\". This review cites Cahill 2006, among others."
-        },
-        {
-          "citation": "Ho KY, Veldhuis JD, Johnson ML, Furlanetto R, Evans WS, Alberti KG, Thorner MO. (1988). Fasting enhances growth hormone secretion and amplifies the complex rhythms of growth hormone secretion in man. J Clin Invest 81:968-975.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC329619/",
-          "doi": "https://doi.org/10.1172/JCI113450",
-          "support": "Abstract: \"The 5-d fast resulted in a significant increase in discrete GH pulse frequency ... 24 h integrated GH concentration (2.82 vs. 8.75 micrograms.min/ml)\". From day 1 to day 5 it also reports \"a marked rise in free fatty acid (0.43 vs. 1.55 mmol/liter) and acetoacetate (35 vs. 507 nmol/liter)\"."
-        }
-      ]
+      "fact": "Your body guards your blood sugar closely. Between hour 12 and hour 72 it only drifts down about a quarter."
     },
     {
-      "id": "extended-fasting",
-      "name": "Extended fasting: GH surge and protein-sparing shift",
-      "hourRange": [
-        48,
-        null
-      ],
-      "summary": "By day 2-3 fat and ketones carry most of the energy load. Growth hormone secretion is several times higher than on a fed day, and the body begins adapting to limit how much muscle protein it breaks down for glucose.",
+      "id": "ketosis-onset", "hourRange": [16, 72],
+      "name": "Ketones on the rise",
+      "fuel": "Fat and ketones",
+      "hook": "Your liver turns fat into ketones, a fuel your brain can use.",
+      "summary": "Your liver converts some of the incoming fat into ketone bodies, mainly beta-hydroxybutyrate (BHB). Your brain, heart and muscles can all burn them.",
       "details": [
-        "On day 2 of a fast, 24-h growth hormone production was about 5 times the fed level, with twice as many secretory bursts and larger ones.",
-        "By day 5 of a fast, free fatty acids had roughly tripled and acetoacetate had risen more than tenfold compared with day 1.",
-        "Rising fat and ketone use is thought to protect muscle protein. The full protein-sparing adaptation (the brain running mostly on ketones) took weeks of starvation in the classic studies, not 72 h.",
-        "Adrenaline and noradrenaline rose by 72 h. Resting metabolic rate rose slightly at 36 h and was back near baseline at 72 h."
+        "After a meal, ketones sit at around 0.1 to 0.25 mM.",
+        "After 12 to 16 hours without food, BHB climbs to a few hundred micromolar.",
+        "They reach about 1 mM around 24 hours, and 1 to 2 mM by day 2."
       ],
-      "confidence": "established",
-      "sources": [
-        {
-          "citation": "Hartman ML, Veldhuis JD, Johnson ML, Lee MM, Alberti KG, Samojlik E, Thorner MO. (1992). Augmented growth hormone (GH) secretory burst frequency and amplitude mediate enhanced GH secretion during a two-day fast in normal men. J Clin Endocrinol Metab 74:757-765.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/1548337/",
-          "doi": "https://doi.org/10.1210/jcem.74.4.1548337",
-          "support": "Abstract: \"Two days of fasting induced a 5-fold increase in the 24-h endogenous GH production rate\". This came from \"2-fold increases in the number of GH secretory bursts per 24 h ... and the mass of GH secreted per burst\"."
-        },
-        {
-          "citation": "Ho KY, Veldhuis JD, Johnson ML, Furlanetto R, Evans WS, Alberti KG, Thorner MO. (1988). Fasting enhances growth hormone secretion and amplifies the complex rhythms of growth hormone secretion in man. J Clin Invest 81:968-975.",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC329619/",
-          "doi": "https://doi.org/10.1172/JCI113450",
-          "support": "Abstract: \"The 5-d fast resulted in a significant increase in discrete GH pulse frequency ... 24 h integrated GH concentration (2.82 vs. 8.75 micrograms.min/ml)\". From day 1 to day 5 it also reports \"a marked rise in free fatty acid (0.43 vs. 1.55 mmol/liter) and acetoacetate (35 vs. 507 nmol/liter)\"."
-        },
-        {
-          "citation": "Soeters MR, Soeters PB, Schooneman MG, Houten SM, Romijn JA. (2012). Adaptive reciprocity of lipid and glucose metabolism in human short-term starvation. Am J Physiol Endocrinol Metab 303:E1397-E1407.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/23074240/",
-          "doi": "https://doi.org/10.1152/ajpendo.00397.2012",
-          "support": "Abstract: \"Lipolysis, lipid oxidation, ketone body synthesis, tailored endogenous glucose production and uptake, and decreased glucose oxidation serve to protect against excessive erosion of protein mass, which is the predominant supplier of carbon chains for synthesis of newly formed glucose.\" For the weeks-long time course, see Cahill GF Jr (1976) Starvation in man, Clin Endocrinol Metab 5:397-415 (https://pubmed.ncbi.nlm.nih.gov/182420/). Its abstract says: \"Ketoacid levels in blood become elevated over the first week, and the brain preferentially uses these instead of glucose. The net effect is to spare protein even further.\""
-        },
-        {
-          "citation": "Webber J, Macdonald IA. (1994). The cardiovascular, metabolic and hormonal changes accompanying acute starvation in men and women. Br J Nutr 71:437-447.",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/8172872/",
-          "doi": "https://doi.org/10.1079/bjn19940150",
-          "support": "Abstract (29 healthy adults, 12/36/72 h): \"Plasma adrenaline and noradrenaline were unchanged at 36 h, but were significantly increased after 72 h.\" \"Resting metabolic rate (kJ/min) was significantly increased after 36 h of starvation (12 h 4.60 (SE 0.14), 36 h 4.88 (SE 0.13), P < 0.001), but was not significantly different from\" the 12 h value at 72 h."
-        }
-      ]
+      "fact": "Between day 1 and day 5 of a fast, the ketone acetoacetate rose more than tenfold."
+    },
+    {
+      "id": "extended-fasting", "hourRange": [48, null],
+      "name": "Deep fasting mode",
+      "fuel": "Mostly fat and ketones",
+      "hook": "Growth hormone surges and your body shifts to protect muscle.",
+      "summary": "By day 2 or 3, fat and ketones carry most of your energy needs. Growth hormone runs several times higher than on a normal day, and your body starts adapting to spare muscle.",
+      "details": [
+        "On day 2, growth hormone output was about 5 times the fed level, with twice as many bursts.",
+        "By day 5, fatty acids in the blood had roughly tripled.",
+        "Adrenaline and noradrenaline rise by hour 72.",
+        "Leaning on fat and ketones helps spare muscle protein. The full switch, with the brain running mostly on ketones, builds over weeks."
+      ],
+      "fact": "Your metabolism doesn't crash. Resting energy use rose slightly at 36 hours and was back near normal at 72 hours."
     }
   ]
 };
@@ -1255,7 +1144,7 @@ function computeBanners(now) {
       for (const s of STAGES) {
         if (unanchored(s) || s.hourRange[0] !== top) continue;
         const k = "stage_" + s.id; if (fm[k] && fm[k].dismissedAt) continue;
-        out.push({ key: "fast:" + a.id + ":" + k, fastId: a.id, k, at: a.startAt + top * H, style: "info", ico: "info", msg: "New stage at " + top + " h: " + s.name + ".", action: { label: "See source", fn: () => openStageSheet(STAGES.indexOf(s)) } });
+        out.push({ key: "fast:" + a.id + ":" + k, fastId: a.id, k, at: a.startAt + top * H, style: "info", ico: "info", msg: top + " h: " + s.name + ". " + (s.hook || ""), action: { label: "Learn more", fn: () => openStageSheet(STAGES.indexOf(s)) } });
       }
     }
   }
@@ -1648,8 +1537,7 @@ function renderBody(now, force) {
   host.appendChild(head);
   if (!a) {
     host.appendChild(el("p", { class: "muted" }, "Not fasting. Start a fast to see what your body is doing."));
-    host.appendChild(el("div", { class: "row", style: "margin-top:8px" }, el("button", { class: "btn ghost", type: "button", onclick: () => openStageSheet(0) }, "See stages", icon("chevron"))));
-    host.appendChild(el("p", { class: "disc" }, RESEARCH.disclaimer));
+    host.appendChild(el("div", { class: "row", style: "margin-top:8px" }, el("button", { class: "btn ghost", type: "button", onclick: () => openStageSheet(0) }, "Explore the stages", icon("chevron"))));
     return;
   }
   const sorted = act.slice().sort((x, y) => y.hourRange[0] - x.hourRange[0] || STAGES.indexOf(x) - STAGES.indexOf(y));
@@ -1658,14 +1546,13 @@ function renderBody(now, force) {
     const [st, en] = s.hourRange;
     const pct = en == null ? null : clamp((h - st) / (en - st), 0, 1);
     list.appendChild(el("article", { class: "sc" },
-      el("div", { class: "sc-head" }, el("h3", { class: "sc-name" }, s.name), badge(s.confidence)),
+      el("div", { class: "sc-head" }, el("h3", { class: "sc-name" }, s.name), fuelChip(s)),
       el("div", { class: "sc-range" }, rangeLabel(s) + " · you're at " + fmtDur(now - a.startAt)),
       pct != null ? el("div", { class: "pbar", role: "presentation" }, el("i", { style: "width:" + (pct * 100).toFixed(1) + "%;background:" + stageColor(s) })) : null,
+      s.hook ? el("p", { class: "hook" }, s.hook) : null,
       el("p", { class: "sc-sum" }, s.summary),
-      s.confidence === "uncertain" ? el("p", { class: "unc-note" }, el("strong", null, "Uncertain: "), s.uncertainReason || "") : null,
-      s.hourRangeNote ? el("p", { class: "rng-note" }, el("strong", null, "About this hour range: "), s.hourRangeNote) : null,
-      sourceLinks(s),
-      el("div", null, el("button", { class: "btn ghost", type: "button", onclick: () => openStageSheet(STAGES.indexOf(s)) }, "Details", icon("chevron")))));
+      factBox(s),
+      el("div", null, el("button", { class: "btn ghost", type: "button", onclick: () => openStageSheet(STAGES.indexOf(s)) }, "Learn more", icon("chevron")))));
   }
   host.appendChild(list);
   const un = STAGES.filter(unanchored);
@@ -1682,13 +1569,14 @@ function renderBody(now, force) {
     host.appendChild(box);
   }
   const nxt = STAGES.filter(s => !unanchored(s) && s.hourRange[0] > h).sort((x, y) => x.hourRange[0] - y.hourRange[0])[0];
-  if (nxt) host.appendChild(el("p", { class: "next", style: "margin-top:12px" }, "Next: " + nxt.name + " from " + nxt.hourRange[0] + " h, in " + fmtDur(nxt.hourRange[0] * H - (now - a.startAt)) + "."));
-  host.appendChild(el("p", { class: "disc" }, RESEARCH.disclaimer));
+  if (nxt) host.appendChild(el("p", { class: "next", style: "margin-top:12px" }, "Coming up: " + nxt.name + " at " + nxt.hourRange[0] + " h, in " + fmtDur(nxt.hourRange[0] * H - (now - a.startAt)) + "."));
   const ann = sorted.map(s => s.id).join(",");
   if (lastStageAnnounce && ann !== lastStageAnnounce) srAnnounce("Stage update: " + sorted.map(s => s.name).join("; "));
   lastStageAnnounce = ann;
 }
 function srAnnounce(msg) { const n = $("toast"); n.textContent = msg; clearTimeout(toast._t); toast._t = setTimeout(() => { n.textContent = ""; }, 3000); }
+function fuelChip(s) { return s.fuel ? el("span", { class: "fuel", title: "Main fuel right now" }, "Running on: " + s.fuel) : null; }
+function factBox(s) { return s.fact ? el("p", { class: "fact" }, el("strong", null, "Did you know?"), s.fact) : null; }
 function badge(conf) {
   const unc = conf === "uncertain";
   return el("span", { class: "badge " + (unc ? "unc" : "est"), title: "Research confidence rating: " + (unc ? "uncertain" : "established") }, unc ? "Uncertain" : "Established");
@@ -1736,8 +1624,8 @@ function renderTimeline(now, force) {
     const unc = s.confidence === "uncertain";
     const bar = el("span", { class: "bar" + (unc ? " unc" : "") + (en == null || en > sc.end ? " open" : ""), style: "left:" + left.toFixed(2) + "%;width:" + width.toFixed(2) + "%" },
       el("b", { style: "background:" + stageColor(s) }), el("i", { style: "width:" + passedPct.toFixed(2) + "%;background:" + stageColor(s) }), unc ? el("span", { class: "hatch" }) : null);
-    lanes.appendChild(el("button", { class: "lane" + (isCur ? " cur" : ""), type: "button", "aria-label": s.name + ", " + rangeLabel(s) + ", " + (unc ? "uncertain" : "established") + (isCur ? ", you are here" : "") + ". Open details.", onclick: () => openStageSheet(i) },
-      el("span", { class: "ln" }, el("span", { class: "cglyph " + (unc ? "unc" : "est"), "aria-hidden": "true" }), el("span", null, s.name)), el("span", { class: "lt" }, bar)));
+    lanes.appendChild(el("button", { class: "lane" + (isCur ? " cur" : ""), type: "button", "aria-label": s.name + ", " + rangeLabel(s) + (isCur ? ", you are here" : "") + ". Open details.", onclick: () => openStageSheet(i) },
+      el("span", { class: "ln" }, el("span", { class: "cglyph", style: "background:" + stageColor(s), "aria-hidden": "true" }), el("span", null, s.name)), el("span", { class: "lt" }, bar)));
   }
   const ovl = el("div", { class: "tlh-ovl", "aria-hidden": "true" });
   ovl.appendChild(el("div", { class: "tlh-target" + (pctOf(sc.th) > 80 ? " flip" : ""), style: "left:" + pctOf(sc.th).toFixed(2) + "%" }, el("span", null, "Target " + fmtHours(sc.th))));
@@ -1754,7 +1642,7 @@ function renderTimeline(now, force) {
   if (unOrdered.length) tlh.appendChild(unLanes);
   hz.appendChild(tlh);
   const later = ordered.filter(x => x.s.hourRange[0] >= sc.end);
-  if (later.length) hz.appendChild(el("div", { class: "tl-laterh" }, el("span", null, "Later stages:"), later.map(({ s, i }) => el("button", { class: "btn ghost", type: "button", "aria-label": s.name + ", " + rangeLabel(s) + ". Open details.", onclick: () => openStageSheet(i) }, el("span", { class: "cglyph " + (s.confidence === "uncertain" ? "unc" : "est"), "aria-hidden": "true" }), s.name + " · " + rangeLabel(s), icon("chevron")))));
+  if (later.length) hz.appendChild(el("div", { class: "tl-laterh" }, el("span", null, "Later stages:"), later.map(({ s, i }) => el("button", { class: "btn ghost", type: "button", "aria-label": s.name + ", " + rangeLabel(s) + ". Open details.", onclick: () => openStageSheet(i) }, el("span", { class: "cglyph", style: "background:" + stageColor(s), "aria-hidden": "true" }), s.name + " · " + rangeLabel(s), icon("chevron")))));
   host.appendChild(hz);
   // vertical (phone)
   const ol = el("ol", { class: "tl-v" });
@@ -1768,10 +1656,10 @@ function renderTimeline(now, force) {
     const unc = s.confidence === "uncertain";
     const rail = el("span", { class: "tl-rail", "aria-hidden": "true" }, el("i", { style: "background:" + stageColor(s) + ";opacity:" + (passed || isCur ? "1" : "var(--st-rest-opacity)") }));
     if (isCur) { const pp = en == null ? 50 : clamp((sc.e - st) / (en - st), 0.08, 0.92) * 100; rail.appendChild(el("span", { class: "knob", style: "top:" + pp.toFixed(1) + "%;border-color:" + stageColor(s) })); }
-    ol.appendChild(el("li", null, el("button", { class: "tl-row" + (isCur ? " cur" : ""), type: "button", "aria-label": s.name + ", " + rangeLabel(s) + ", " + (unc ? "uncertain" : "established") + (isCur ? ", you are here" : passed ? ", earlier stage" : "") + ". Open details.", onclick: () => openStageSheet(i) },
+    ol.appendChild(el("li", null, el("button", { class: "tl-row" + (isCur ? " cur" : ""), type: "button", "aria-label": s.name + ", " + rangeLabel(s) + (isCur ? ", you are here" : passed ? ", earlier stage" : "") + ". Open details.", onclick: () => openStageSheet(i) },
       rail,
       el("span", null, el("span", { class: "tl-name" }, s.name), el("br"), el("span", { class: "tl-r" }, rangeLabel(s)), passed ? el("span", { class: "tl-r" }, " · earlier stage") : null, isCur ? el("span", { class: "tl-here" }, " · You are here · " + fmtDur(now - a.startAt)) : null),
-      el("span", { class: "tl-end" }, el("span", { class: "cglyph " + (unc ? "unc" : "est"), title: unc ? "Uncertain" : "Established" }), el("span", { class: "vh" }, unc ? "Uncertain" : "Established"), icon("chevron")))));
+      el("span", { class: "tl-end" }, icon("chevron")))));
   }
   if (!targetPlaced) ol.appendChild(el("li", { class: "tl-target" }, "Target " + fmtHours(sc.th)));
   for (const { s, i } of unOrdered) {
@@ -1783,7 +1671,6 @@ function renderTimeline(now, force) {
   }
   host.appendChild(ol);
   host.appendChild(hungerBox); renderHunger(now, true);
-  host.appendChild(el("details", { class: "about" }, el("summary", null, "About these sources"), el("p", null, RESEARCH.verificationNote)));
 }
 
 /* ===== Hunger check-ins ===== */
@@ -2706,18 +2593,12 @@ function openStageSheet(i) {
   const a = activeFast(); const h = a ? (Date.now() - a.startAt) / H : null;
   const isCur = a && !unanchored(s) && h >= s.hourRange[0] && (s.hourRange[1] == null || h < s.hourRange[1]);
   const body = [
-    el("div", { class: "row" }, el("span", { class: "sc-range" }, rangeLabel(s)), badge(s.confidence), isCur ? el("span", { class: "tl-here" }, "Active now") : null),
-    s.hourRangeNote ? el("p", { class: "rng-note" }, el("strong", null, "About this hour range: "), s.hourRangeNote) : null,
-    s.confidence === "uncertain" ? el("p", { class: "unc-note" }, el("strong", null, "Uncertain: "), s.uncertainReason || "") : null,
+    el("div", { class: "row" }, el("span", { class: "sc-range" }, rangeLabel(s)), fuelChip(s), isCur ? el("span", { class: "tl-here" }, "Active now") : null),
+    s.hook ? el("p", { class: "hook" }, s.hook) : null,
     el("p", null, s.summary),
+    (s.details && s.details.length) ? el("h3", null, "What's happening") : null,
     (s.details && s.details.length) ? el("ul", { class: "det" }, s.details.map(d => el("li", null, d))) : null,
-    el("h3", null, "Sources"),
-    (s.sources || []).map(src => {
-      const u = httpsOnly(src.url), d = httpsOnly(src.doi);
-      return el("div", { class: "src-item" }, el("p", { class: "cit" }, src.citation), src.support ? el("blockquote", null, src.support) : null,
-        el("div", { class: "srcs" }, u ? el("a", { href: u, target: "_blank", rel: "noopener" }, "Read the paper", icon("ext"), el("span", { class: "vh" }, "(opens in a new tab)")) : null, d && d !== u ? el("a", { href: d, target: "_blank", rel: "noopener" }, "DOI", icon("ext"), el("span", { class: "vh" }, "(opens in a new tab)")) : null));
-    }),
-    el("p", { class: "disc" }, RESEARCH.disclaimer)
+    factBox(s)
   ];
   const foot = [
     el("button", { class: "btn ghost", type: "button", disabled: i === 0, onclick: () => openStageSheetKeep(i - 1) }, icon("chevleft"), "Previous"),
